@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Praktikum JavaScript - Pengolah Nilai Mahasiswa</title>
+  </head>
+  <body>
+    <h2>Praktikum Mandiri : Pengolah Nilai Mahasiswa</h2>
+    <p>Lihat hasil melalui Console (F12).</p>
+
+    <script>
+      // 1. Deklarasi variabel data & nilai mahasiswa
+      const namaMahasiswa = "Ariq Fadhlurahman Al Ghiffari";
+      const nilaiTugas = 80;
+      const nilaiUTS = 70;
+      const nilaiUAS = 90;
+
+      // 2. Perhitungan nilai akhir (Tugas 30% + UTS 30% + UAS 40%)
+      const nilaiAkhir = nilaiTugas * 0.3 + nilaiUTS * 0.3 + nilaiUAS * 0.4;
+
+      // 3. Percabangan untuk menentukan status kelulusan
+      let statusKelulusan;
+      if (nilaiAkhir >= 60) {
+        statusKelulusan = "LULUS";
+      } else {
+        statusKelulusan = "TIDAK LULUS";
+      }
+
+      // 4. Menampilkan output wajib melalui console.log()
+      console.log("Nama Mahasiswa  :", namaMahasiswa);
+      console.log("Nilai Akhir     :", nilaiAkhir);
+      console.log("Status Kelulusan:", statusKelulusan);
+    </script>
+  </body>
+</html>
