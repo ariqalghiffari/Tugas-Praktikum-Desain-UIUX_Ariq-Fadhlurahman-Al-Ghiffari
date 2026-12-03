@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Form Penilaian Mahasiswa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&display=swap" rel="stylesheet">
+  <style>
+    body {
+    font-family: "Special Gothic Expanded One", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    }
+
+    .kotak-form {
+      background-color: white;
+      width: 360px;
+      padding: 20px;
+      border: 1px solid #cccccc;
+      border-radius: 10px;
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 20px;
+      color: #222222;
+    }
+
+    label {
+      display: block;
+      margin-top: 12px;
+      margin-bottom: 4px;
+      font-size: 14px;
+    }
+
+    input {
+      width: 94%;
+      padding: 8px;
+      border: 1px solid #999999;
+      font-family: Verdana, sans-serif;
+    }
+
+    button {
+      margin-top: 16px;
+      padding: 8px 16px;
+      background-color: #077d46;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-family: Verdana, sans-serif;
+      border-radius: 6px;
+    }
+
+    #hasil {
+      margin-top: 16px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="kotak-form">
+    <h2>Form Penilaian Mahasiswa</h2>
+
+    <label for="nama">Nama Mahasiswa:</label>
+    <input type="text" id="nama" placeholder="Masukkan nama">
+
+    <label for="nilai">Nilai (0 - 100):</label>
+    <input type="number" id="nilai" placeholder="Masukkan nilai">
+
+    <br>
+    <button id="btnProses">Proses Nilai</button>
+
+    <p id="hasil"></p>
+  </div>
+
+  <script>
+    // Function dengan parameter dan return
+    function cekKelulusan(nilai) {
+      if (nilai >= 60) {
+        return "Lulus";
+      } else {
+        return "Tidak Lulus";
+      }
+    }
+
+    // Function untuk memproses input dan menampilkan output ke DOM
+    function prosesNilai() {
+      const nama = document.getElementById("nama").value.trim();
+      const nilaiInput = document.getElementById("nilai").value.trim();
+      const hasil = document.getElementById("hasil");
+
+      // Validasi nama kosong
+      if (nama === "") {
+        alert(" Pesan : Nama wajib diisi !!");
+        hasil.textContent = "Pesan: Nama wajib diisi !!";
+        hasil.style.color = "red";
+        return;
+      }
+
+      // Validasi nilai kosong
+      if (nilaiInput === "") {
+        alert(" Pesan : Nilai wajib diisi !!");
+        hasil.textContent = "Pesan: Nilai wajib diisi !!";
+        hasil.style.color = "red";
+        return;
+      }
+
+      const nilai = Number(nilaiInput);
+
+      // Validasi rentang nilai 0-100
+      if (nilai < 0 || nilai > 100) {
+        alert(" Pesan : Nilai harus rentang 0-100");
+        hasil.textContent = "Pesan: Nilai harus rentang 0-100";
+        hasil.style.color = "red";
+        return;
+      }
+
+      // Memanggil function cekKelulusan dan menampilkan hasil
+      const status = cekKelulusan(nilai);
+      hasil.textContent = nama + " | " + nilai + " | " + status;
+
+      if (status === "Lulus") {
+        hasil.style.color = "green";
+      } else {
+        hasil.style.color = "orange";
+      }
+    }
+
+    // Event listener pada tombol
+    document.getElementById("btnProses").addEventListener("click", prosesNilai);
+  </script>
+
+</body>
+</html>
